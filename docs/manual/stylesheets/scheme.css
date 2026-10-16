@@ -1,0 +1,3 @@
+:root { color-scheme: only light; }
+.wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }
+.wy-table-responsive table td:first-child, .wy-table-responsive table code { white-space: nowrap; }

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>SAF-GNO: Certified drift verification for agentic configuration of steel-building product families using a physics-informed graph neural operator with statically admissible force fields</title>
+<meta name="description" content="SAF-GNO generates exactly equilibrated member force fields with guaranteed Prager–Synge bounds, and each certified drift decision is correct for the linear elastic frame model for any values of the network parameters.">
+<meta name="author" content="Tadesse G. Wakjira, Hana L. Goshu">
+<meta name="keywords" content="graph neural operator, certified computation, drift verification, configuration agents, industrialized construction, Prager Synge bounds, Krylov methods, AI4RISE Lab">
+<link rel="canonical" href="https://twakjira.github.io/SAF-GNO/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SAF-GNO: Certified drift verification for agentic configuration of steel-building product families using a physics-informed graph neural operator with statically admissible force fields">
+<meta property="og:description" content="SAF-GNO generates exactly equilibrated member force fields with guaranteed Prager–Synge bounds, and each certified drift decision is correct for the linear elastic frame model for any values of the network parameters.">
+<meta property="og:url" content="https://twakjira.github.io/SAF-GNO/">
+<meta property="og:image" content="https://twakjira.github.io/SAF-GNO/assets/fig_architecture.jpg">
+<meta property="og:site_name" content="SAF-GNO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAF-GNO: certified drift verification for configuration agents">
+<meta name="twitter:description" content="SAF-GNO generates exactly equilibrated member force fields with guaranteed Prager–Synge bounds, and each certified drift decision is correct for the linear elastic frame model for any values of the network parameters.">
+<meta name="twitter:image" content="https://twakjira.github.io/SAF-GNO/assets/fig_architecture.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+<script src="js/app.js?v=2" defer></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand"><span>SAF</span>-GNO</span>
+    <a class="navlink" href="#abstract">Abstract</a>
+    <a class="navlink" href="#method">Method</a>
+    <a class="navlink" href="#results">Results</a>
+    <a class="navlink" href="#explore">Explore</a>
+    <a class="navlink" href="#code">Code</a>
+    <a class="navlink" href="#citation">Citation</a>
+  </div>
+</nav>
+
+<div class="section title-section fadein">
+  <h1 class="project-title">
+    <span class="accent">SAF-GNO</span>: Certified drift verification for agentic configuration of steel-building product families using a physics-informed graph neural operator with statically admissible force fields
+  </h1>
+  <div class="authors">
+    <a href="https://www.ai4riselab.com" target="_blank" rel="noopener">Tadesse G. Wakjira</a><sup>1</sup>,&nbsp;
+    <a href="https://www.hanagoshu.com" target="_blank" rel="noopener">Hana L. Goshu</a><sup>2</sup>
+  </div>
+  <div class="affiliations">
+    <span><sup>1</sup>Kennesaw State University</span>
+    <span><sup>2</sup>The Hong Kong Polytechnic University</span>
+  </div>
+  <div class="buttons-row">
+    <a class="pill pill-paper pill-disabled" href="#" onclick="return false;"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper</a>
+    <a class="pill pill-method" href="#method"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Method</a>
+    <a class="pill pill-method" href="#explore"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Explore</a>
+    <a class="pill pill-method" href="manual/"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Docs</a>
+    <a class="pill pill-code" href="https://github.com/twakjira/SAF-GNO" target="_blank" rel="noopener noreferrer"><svg class="pill-icon" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+    <a class="pill pill-data" href="https://github.com/zurutech/stand" target="_blank" rel="noopener noreferrer"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>Data</a>
+  </div>
+</div>
+
+<div class="section reveal" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract-text">
+    Configuration agents need verification tools whose classifications are correct for each proposed building.
+    However, standard surrogate models provide no deterministic error bound. SAF-GNO generates a displacement space
+    and exactly equilibrated member force fields for each steel frame. A few Krylov iterations refine both fields
+    with guaranteed Prager–Synge bounds. Each certified drift decision is correct for the linear elastic frame model
+    for any values of the network parameters. A learned self-stress space and a learned equilibration operator, trained through the certified
+    refinement, reduce the iterations required for certification.
+  </p>
+  <div class="metric-row">
+    <div class="metric-card primary"><div class="label">Fewer iterations than the best baseline, StAnD</div><div class="value">15.1%</div></div>
+    <div class="metric-card"><div class="label">Fewer iterations than the best baseline, steel frame family</div><div class="value">27.2%</div></div>
+    <div class="metric-card accent-green"><div class="label">Incorrect certified decisions</div><div class="value">0</div></div>
+    <div class="metric-card"><div class="label">False acceptances without the certificate</div><div class="value">268</div></div>
+  </div>
+</div>
+
+<div class="section reveal" id="method">
+  <h2>Method</h2>
+  <figure class="architecture">
+    <img src="assets/fig_architecture.jpg" alt="Architecture of SAF-GNO: the graph neural operator backbone generates the displacement space, Module 1 generates self-equilibrated force modes, Module 2 generates particular solutions, and the certified refinement bounds each response.">
+    <p class="caption">A displacement field and an equilibrated member force field bound each response from both sides.</p>
+  </figure>
+  <div class="module-list">
+    <p><strong>M1. Learned self-stress space.</strong> Member force modes decoded from the node embeddings and projected
+      exactly onto the null space of the equilibrium operator, used as dual Galerkin space and deflation space.</p>
+    <p><strong>M2. Learned equilibration operator.</strong> A correction linear in the loads, in terms of the redundant forces of the
+      cycles, added to the lift of the force method, and each particular solution satisfies equilibrium.</p>
+    <p><strong>Backbone.</strong> Graph neural operator of AGNO generating the displacement space.</p>
+    <p><strong>Certified refinement.</strong> Deflated conjugate gradients with algebraic multigrid for both
+      bounds, shared by the neural network models and AMG-PCG.</p>
+    <p><strong>Training.</strong> Backbone and both modules trained jointly through the refinement with a smooth form of the
+      decision rule.</p>
+  </div>
+</div>
+
+<div class="section reveal" id="results">
+  <h2>Results</h2>
+  <p class="lead">Mean number of Krylov iterations required for certification (lower is better) and certification rate
+    after <i>k</i> iterations, averaged over five seeds for the neural network models with 48 displacement modes. No method certified an incorrect
+    classification.</p>
+  <div class="table-wrap">
+    <table data-sortable data-lower="1,4">
+      <thead><tr><th>Method</th><th>StAnD, iterations</th><th>StAnD, <i>k</i>&nbsp;=&nbsp;0&nbsp;(%)</th><th>StAnD, <i>k</i>&nbsp;=&nbsp;2&nbsp;(%)</th><th>Steel frame family, iterations</th><th>Steel frame family, <i>k</i>&nbsp;=&nbsp;0&nbsp;(%)</th><th>Steel frame family, <i>k</i>&nbsp;=&nbsp;2&nbsp;(%)</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>SAF-GNO</td><td>0.254</td><td>89.3</td><td>97.4</td><td>0.627</td><td>64.7</td><td>95.9</td></tr>
+        <tr><td>AGNO, stage 2</td><td>0.331</td><td>85.8</td><td>96.8</td><td>0.861</td><td>55.8</td><td>93.8</td></tr>
+        <tr><td>FCLGA, stage 2</td><td>0.299</td><td>87.4</td><td>97.1</td><td>1.086</td><td>46.2</td><td>91.7</td></tr>
+        <tr><td>GNN-POD, stage 2</td><td>0.503</td><td>78.8</td><td>95.2</td><td>1.451</td><td>36.7</td><td>86.7</td></tr>
+        <tr><td>AGNO, stage 1</td><td>0.425</td><td>81.7</td><td>96.0</td><td>1.231</td><td>45.4</td><td>89.4</td></tr>
+        <tr><td>FCLGA, stage 1</td><td>0.448</td><td>81.8</td><td>95.5</td><td>1.588</td><td>35.3</td><td>85.0</td></tr>
+        <tr><td>GNN-POD, stage 1</td><td>0.462</td><td>81.0</td><td>95.3</td><td>1.759</td><td>31.7</td><td>82.2</td></tr>
+        <tr><td>AMG-PCG</td><td>1.282</td><td>46.2</td><td>85.6</td><td>4.400</td><td>0.5</td><td>42.5</td></tr>
+        <tr><td>Two-level CG</td><td>6.415</td><td>44.8</td><td>60.0</td><td>15.132</td><td>0.6</td><td>11.7</td></tr>
+        <tr><td>PCG</td><td>9.463</td><td>33.7</td><td>53.5</td><td>19.227</td><td>0.0</td><td>6.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="architecture">
+    <img src="assets/fig_budget.jpg" loading="lazy" alt="Certification rate and fully certified structures as a function of the number of Krylov iterations for SAF-GNO, three graph neural network baselines, and three classical solvers on both test datasets.">
+    <p class="caption">Certification rate on (a) StAnD and (b) the steel frame family, and number of fully certified structures among (c) the 193 StAnD frames and (d) the 250 steel buildings, with the individual seeds as dots.</p>
+  </figure>
+  <div class="results-subhead">Contribution of each module, mean iterations</div>
+  <div class="table-wrap">
+    <table data-sortable data-lower="1,2">
+      <thead><tr><th>Model</th><th>StAnD</th><th>Steel frame family</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>SAF-GNO</td><td>0.254</td><td>0.627</td></tr>
+        <tr><td>Module 1 only</td><td>0.261</td><td>0.714</td></tr>
+        <tr><td>Module 2 only</td><td>0.296</td><td>0.707</td></tr>
+        <tr><td>Module 2 with a classical coarse space</td><td>0.296</td><td>0.707</td></tr>
+        <tr><td>Module 2 with a classical eigenvector space</td><td>0.290</td><td>0.706</td></tr>
+        <tr><td>AGNO, stage 2</td><td>0.331</td><td>0.861</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="results-subhead">Larger structures, mean iterations</div>
+  <div class="table-wrap">
+    <table data-sortable data-lower="1,2,3">
+      <thead><tr><th>Method</th><th>StAnD, medium</th><th>StAnD, large</th><th>Steel frame family, large</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>SAF-GNO</td><td>1.14</td><td>2.62</td><td>16.49</td></tr>
+        <tr><td>AGNO, stage 2</td><td>1.43</td><td>3.20</td><td>20.34</td></tr>
+        <tr><td>FCLGA, stage 2</td><td>1.33</td><td>2.94</td><td>21.17</td></tr>
+        <tr><td>GNN-POD, stage 2</td><td>1.96</td><td>4.02</td><td>22.81</td></tr>
+        <tr><td>AMG-PCG</td><td>3.53</td><td>5.74</td><td>24.40</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="architecture">
+    <img src="assets/fig_transfer.jpg" loading="lazy" alt="Mean Krylov iterations required for certification on medium and large StAnD frames and on large steel buildings, with the individual seeds of the GNN models.">
+    <p class="caption">Mean number of iterations (&kappa;&#772;) on (a) medium StAnD frames, (b) large StAnD frames, and (c) large steel buildings, with the individual seeds as dots.</p>
+  </figure>
+  <div class="results-subhead">Configuration of 12 steel buildings by a greedy agent and an LLM agent</div>
+  <div class="table-wrap">
+    <table data-sortable data-lower="2,3,4" data-plain="1">
+      <thead><tr><th>Verification tool</th><th>Calls, greedy agent</th><th>Incorrect responses, greedy agent</th><th>Incorrect responses, LLM agent</th><th>Configured designs over the limit, both agents</th></tr></thead>
+      <tbody>
+        <tr><td>T0 direct</td><td>1,122</td><td>0</td><td>0</td><td>0 of 144</td></tr>
+        <tr class="ours"><td>T1 certified, SAF-GNO</td><td>1,122</td><td>0</td><td>0</td><td>0 of 144</td></tr>
+        <tr><td>T2 certified, classical</td><td>1,122</td><td>0</td><td>0</td><td>0 of 144</td></tr>
+        <tr><td>T3 uncertified</td><td>1,156</td><td>241</td><td>27</td><td>9 of 144</td></tr>
+        <tr><td>T4 conformal</td><td>1,122</td><td>0</td><td>1</td><td>0 of 144</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="architecture">
+    <img src="assets/fig_agent.jpg" loading="lazy" alt="Drift ratios of the certified and uncertified tools relative to the reference, total steel mass of the configured buildings, runs of the LLM agent, and certification levels of the certified tools.">
+    <p class="caption">(a) Intervals of T1 and (b) predictions of T3 for the greedy agent, (c) steel mass for the greedy agent with the full catalog or a platform of <i>N</i><sub>p</sub> sections, with the number of configured designs over the limit in parentheses, (d) runs of the LLM agent, and (e) calls by certification level, where SV1 is the drift limit of 1/500.</p>
+  </figure>
+</div>
+
+<div class="section wide reveal" id="explore">
+  <h2>Explore the decisions</h2>
+  <p class="lead">Each column is a load scenario and each row a limit. Drag the divider to compare the reference with the
+    certified decisions. Before any iteration (<i>k</i> = 0), SAF-GNO certified all assessments of the test structures shown here. The same holds for 85.2 of the 193 frames and 57.8 of the 250 buildings on average.</p>
+  <div class="viewer" id="viewer">
+    <div class="viewer-bar">
+      <div class="frame-tabs" id="dtabs"></div>
+      <span class="viewer-spacer"></span>
+      <div class="frame-tabs" id="ftabs"></div>
+      <button class="tab play" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="playtxt">Cycle methods</span></button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="viewer-stage">
+      <figure class="building"><img id="building" alt=""><figcaption id="info"></figcaption></figure>
+      <div><svg id="map" role="img" aria-label="Reference and certified decisions for each load scenario and limit" tabindex="0"></svg><p class="count" id="count"></p></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#44AA99"></i>Within the limit</span>
+      <span><i style="background:#882255"></i>Exceeding the limit</span>
+      <span><i style="background:#E6E6E6"></i>Uncertified</span>
+    </div>
+  </div>
+</div>
+
+<div class="section reveal" id="code">
+  <h2>Code</h2>
+  <div class="callout">Source code, the generator of the steel frame family, and trained model parameters will be
+    released in this repository on acceptance of the paper. The <a href="manual/">manual</a> describes the
+    installation, the verification tools, the evaluation, and the case study.</div>
+</div>
+
+<div class="section reveal" id="citation">
+  <h2>Citation</h2>
+  <div class="citation-block">@article{wakjira2026safgno,<br>
+&nbsp;&nbsp;title&nbsp;&nbsp;&nbsp;= {Certified drift verification for agentic configuration of steel-building<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;product families using a physics-informed graph neural operator with<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;statically admissible force fields},<br>
+&nbsp;&nbsp;author&nbsp;&nbsp;= {Wakjira, Tadesse G. and Goshu, Hana L.},<br>
+&nbsp;&nbsp;journal&nbsp;= {Under Review},<br>
+&nbsp;&nbsp;year&nbsp;&nbsp;&nbsp;&nbsp;= {2026}<br>
+}</div>
+</div>
+
+<footer>
+  Developed by the <a href="https://www.ai4riselab.com" target="_blank" rel="noopener">AI4RISE Lab</a>
+</footer>
+
+</body>
+</html>

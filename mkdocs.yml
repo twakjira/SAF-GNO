@@ -1,0 +1,23 @@
+site_name: SAF-GNO documentation
+site_description: Certified drift verification of steel frames for agentic configuration with a physics-informed graph neural operator
+site_url: https://twakjira.github.io/SAF-GNO/manual/
+edit_uri: ""
+docs_dir: manual
+site_dir: docs/manual
+theme:
+  name: readthedocs
+  navigation_depth: 2
+  prev_next_buttons_location: bottom
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Verification tools: tools.md
+  - Evaluation: evaluation.md
+  - Case study: case-study.md
+markdown_extensions:
+  - toc:
+      permalink: false
+extra_css:
+  - stylesheets/scheme.css
+exclude_docs: |
+  requirements.txt
