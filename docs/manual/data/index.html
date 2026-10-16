@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/SAF-GNO/manual/data/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Data and released files - SAF-GNO documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Data and released files";
+        var mkdocs_page_input_path = "data.md";
+        var mkdocs_page_url = "/SAF-GNO/manual/data/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SAF-GNO documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Data and released files</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#releasemodels">release/models</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#releasedata">release/data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#releaseresultsagent">release/results/agent</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#knowledge-base">Knowledge base</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SAF-GNO documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Data and released files</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../api/" class="btn btn-neutral float-left" title="Python interface"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="data-and-released-files">Data and released files</h1>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Use</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/zurutech/stand">StAnD benchmark</a> data</td>
+<td>Training, validation, test, and transfer frames</td>
+<td>CC BY 4.0</td>
+</tr>
+<tr>
+<td>StAnD generator and configurations (<code>release/vendor</code>)</td>
+<td>Reconstruction of the member geometry and the section properties</td>
+<td>Apache License 2.0</td>
+</tr>
+<tr>
+<td>Steel frame family</td>
+<td>Training, validation, and test buildings, and the 12 variants of the agentic study</td>
+<td>Generated by the code of this study</td>
+</tr>
+</tbody>
+</table>
+<p>The StAnD frames are not redistributed. The frames of every dataset are retrieved from the public archive with the
+command of <a href="../reproduce/">Reproducing the results</a>. The source code and the trained model parameters are released under
+the MIT License (<code>release/LICENSE</code>).</p>
+<h2 id="releasemodels">release/models</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;dataset&gt;/agnoAL_s&lt;seed&gt;/agnoAL_r7c_terminal.pt</code></td>
+<td>Graph neural operator trunk after the second training stage</td>
+</tr>
+<tr>
+<td><code>&lt;dataset&gt;/agnoAL_s&lt;seed&gt;/agnoAL_head_A.pt</code></td>
+<td>Learned self-stress space (Module 1)</td>
+</tr>
+<tr>
+<td><code>&lt;dataset&gt;/agnoAL_s&lt;seed&gt;/agnoAL_head_L.pt</code></td>
+<td>Learned equilibration operator (Module 2)</td>
+</tr>
+<tr>
+<td><code>methods_&lt;dataset&gt;.json</code></td>
+<td>List of the parameter files of the five seeds for the evaluation</td>
+</tr>
+<tr>
+<td><code>refinement.json</code></td>
+<td>Settings of the certified refinement: three smoothing sweeps, floor modes, and a coarsest multigrid level of at most 32 nodes</td>
+</tr>
+</tbody>
+</table>
+<p><code>&lt;dataset&gt;</code> is <code>stand</code> for the StAnD frames or <code>family</code> for the steel frame family, and <code>&lt;seed&gt;</code> is 17, 29, 43, 53,
+or 71. The verification tools use the model of the steel frame family.</p>
+<h2 id="releasedata">release/data</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifests</code></td>
+<td>Registries of the datasets: archive member, size, and hashes of every StAnD frame, and the random seeds of the family buildings</td>
+</tr>
+<tr>
+<td><code>raw</code></td>
+<td>StAnD frames retrieved from the public archive</td>
+</tr>
+<tr>
+<td><code>processed</code></td>
+<td>Reconstructed frame models, written at the first use of a frame</td>
+</tr>
+</tbody>
+</table>
+<p>The registry of the test datasets was recorded with a cryptographic hash before the evaluation of any model. The commands
+verify the hash of the registry and the hash of every retrieved frame.</p>
+<h2 id="releaseresultsagent">release/results/agent</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_greedy_T0_none_s0.json</code></td>
+<td>Run of the greedy agent with the direct tool, used as the log of proposals for the replays</td>
+</tr>
+<tr>
+<td><code>briefs_selected.json</code></td>
+<td>Sampled building variants within the product family</td>
+</tr>
+<tr>
+<td><code>conformal_calibration.json</code></td>
+<td>Calibration designs and the error quantile of the conformal tool <code>T4</code></td>
+</tr>
+</tbody>
+</table>
+<p>A run file has the entries <code>stages</code>, <code>platforms</code>, <code>agent</code>, <code>tool</code>, <code>setting</code>, and <code>seed</code>. The entry <code>stages</code> maps each
+stage (<code>A</code>, <code>C5</code>, <code>C3</code>) and each building variant to a record with the fields below.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calls</code></td>
+<td>Calls of the verification tool, each with the proposed <code>design</code>, the response (<code>passes</code>, <code>ratio</code>, <code>evidence</code>, <code>stage</code>), and the reference classification (<code>exact_passes</code>, <code>exact_ratio</code>)</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>Configured design of the variant</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>Number of calls, repeated proposals, false acceptances, false rejections, and escalations</td>
+</tr>
+<tr>
+<td><code>mass_kg</code></td>
+<td>Steel mass of the configured design</td>
+</tr>
+</tbody>
+</table>
+<p>The entry <code>platforms</code> lists the section sets selected for the platforms with five and three sections.</p>
+<h2 id="knowledge-base">Knowledge base</h2>
+<p>The knowledge base is available through <code>safgno.knowledge()</code> (see <a href="../api/">Python interface</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog</code></td>
+<td>Material, platform modules, and the sections of the columns and girders with dimensions, areas, and masses</td>
+</tr>
+<tr>
+<td><code>rules</code></td>
+<td>Platform rules PR1 to PR5 and the serviceability rule SV1 with identifiers, parameters, and sources</td>
+</tr>
+<tr>
+<td><code>provisions</code></td>
+<td>Gravity loads, wind loads, analysis settings, and the strength verification</td>
+</tr>
+<tr>
+<td><code>tool_contract</code></td>
+<td>Input design, output status, governing ratio interval, type of evidence, validity domain, and meaning of a certified response</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../api/" class="btn btn-neutral float-left" title="Python interface"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../api/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

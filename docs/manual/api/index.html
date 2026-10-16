@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/SAF-GNO/manual/api/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Python interface - SAF-GNO documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Python interface";
+        var mkdocs_page_input_path = "api.md";
+        var mkdocs_page_url = "/SAF-GNO/manual/api/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SAF-GNO documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Python interface</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#safgnoverifier">safgno.verifier</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#safgnobriefs">safgno.briefs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#safgnoconfiguration">safgno.configuration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#safgnoproposals">safgno.proposals</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#safgnosample">safgno.sample</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#safgnocatalog-and-safgnoknowledge">safgno.catalog and safgno.knowledge</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#constants">Constants</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SAF-GNO documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Python interface</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../reproduce/" class="btn btn-neutral float-left" title="Reproducing the results"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../data/" class="btn btn-neutral float-right" title="Data and released files">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="python-interface">Python interface</h1>
+<p>The package <code>safgno</code> is importable after the installation in editable mode. The trained model parameters and the
+registries are read from the folder <code>release</code>.</p>
+<h2 id="safgnoverifier">safgno.verifier</h2>
+<pre class="highlight"><code class="language-python">safgno.verifier(tool="T1", seed=17, device="cpu", memory=8, reuse=True)</code></pre>
+<p>Creates one verification tool. <code>tool</code> is one of <code>T0</code> to <code>T5</code> (see <a href="../quickstart/">Quick start</a>), <code>seed</code> selects the
+trained model, and <code>device</code> is the device of the learned model and the certified refinement. <code>memory</code> is the number of
+previous calls with stored fields, and <code>reuse</code> keeps the learned spaces of the first call on a building layout for the
+later calls.</p>
+<p>Every tool has the method <code>check(config)</code>, which verifies one design against the drift limit of rule SV1.</p>
+<pre class="highlight"><code class="language-python">result = tool.check(config)</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>passes</code></td>
+<td><code>True</code> for a design within the limit</td>
+</tr>
+<tr>
+<td><code>ratio</code></td>
+<td>Lower and upper value of the governing amplified drift ratio divided by the limit of 1/500</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td>Certification level: 0, 4, or 16 iterations, <code>escalated</code>, or <code>direct</code></td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td><code>exact</code>, <code>certified</code>, <code>estimate</code>, <code>conformal</code>, or <code>midpoint</code></td>
+</tr>
+<tr>
+<td><code>escalated</code></td>
+<td><code>True</code> when the call was escalated to the direct solution</td>
+</tr>
+<tr>
+<td><code>seconds</code></td>
+<td>Time of the call without the assembly of the frame model</td>
+</tr>
+<tr>
+<td><code>timer</code></td>
+<td>Times of the parts of the call</td>
+</tr>
+<tr>
+<td><code>mass</code></td>
+<td>Steel mass of the design in kg</td>
+</tr>
+<tr>
+<td><code>equilibrium</code></td>
+<td>Largest relative equilibrium residual of the force field (certified tools)</td>
+</tr>
+<tr>
+<td><code>warm</code></td>
+<td>Number of previous calls with stored fields used in the call (certified tools)</td>
+</tr>
+</tbody>
+</table>
+<p>For the tools <code>T0</code>, <code>T1</code>, and <code>T2</code>, the decision equals the decision of the direct solution of the same model, and the
+exact ratio lies inside the interval.</p>
+<h2 id="safgnobriefs">safgno.briefs</h2>
+<pre class="highlight"><code class="language-python">safgno.briefs()</code></pre>
+<p>Lists the 12 building variants of the agentic study. Each entry has the identifier <code>seed</code>, the class <code>class</code>, and the
+configuration <code>config</code> with the bay widths, the story heights, the loads, and the section indices.</p>
+<h2 id="safgnoconfiguration">safgno.configuration</h2>
+<pre class="highlight"><code class="language-python">safgno.configuration(brief, design)</code></pre>
+<p>Combines a building variant with a design. <code>design</code> maps <code>columns</code>, <code>girders_x</code>, and <code>girders_y</code> to one section index
+from 0 to 8 for each group of three stories. The output is the configuration passed to <code>check</code>.</p>
+<h2 id="safgnoproposals">safgno.proposals</h2>
+<pre class="highlight"><code class="language-python">safgno.proposals(brief, stage="A", source=None)</code></pre>
+<p>Lists the logged calls of one building variant in one stage of the configuration (<code>A</code>, <code>C5</code>, or <code>C3</code>). Each call has the
+proposed <code>design</code>, the decision <code>passes</code>, and the interval <code>ratio</code> of the tool of the run. The default log is the run
+of the greedy agent with the direct tool, and <code>source</code> names the file of another run.</p>
+<h2 id="safgnosample">safgno.sample</h2>
+<pre class="highlight"><code class="language-python">safgno.sample(seed, size="agent")</code></pre>
+<p>Generates the configuration of a building of the product family from a random seed. <code>size</code> is <code>agent</code> for a wide plan
+and <code>slender</code> for a slender plan.</p>
+<h2 id="safgnocatalog-and-safgnoknowledge">safgno.catalog and safgno.knowledge</h2>
+<pre class="highlight"><code class="language-python">safgno.catalog()
+safgno.knowledge()</code></pre>
+<p><code>catalog</code> lists the material, the platform modules, and the nine column and nine girder sections. <code>knowledge</code> gives the
+complete knowledge base with the entries <code>catalog</code>, <code>rules</code>, <code>provisions</code>, and <code>tool_contract</code>.</p>
+<h2 id="constants">Constants</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>safgno.TOOLS</code></td>
+<td>Identifiers and descriptions of the six tools</td>
+</tr>
+<tr>
+<td><code>safgno.SEEDS</code></td>
+<td>Random seeds of the trained models (17, 29, 43, 53, 71)</td>
+</tr>
+<tr>
+<td><code>safgno.ROOT</code></td>
+<td>Folder of the release</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../reproduce/" class="btn btn-neutral float-left" title="Reproducing the results"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../data/" class="btn btn-neutral float-right" title="Data and released files">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../reproduce/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../data/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

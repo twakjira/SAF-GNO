@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/SAF-GNO/manual/method/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Method - SAF-GNO documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Method";
+        var mkdocs_page_input_path = "method.md";
+        var mkdocs_page_url = "/SAF-GNO/manual/method/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SAF-GNO documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Method</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#assessments">Assessments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#certified-enclosure">Certified enclosure</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#certified-refinement">Certified refinement</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#graph-neural-operator-trunk">Graph neural operator trunk</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#learned-self-stress-space-module-1">Learned self-stress space (Module 1)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#learned-equilibration-operator-module-2">Learned equilibration operator (Module 2)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#training">Training</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#certified-verification-tool">Certified verification tool</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SAF-GNO documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Method</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../quickstart/" class="btn btn-neutral float-left" title="Quick start"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reproduce/" class="btn btn-neutral float-right" title="Reproducing the results">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="method">Method</h1>
+<p>SAF-GNO verifies the serviceability of a frame configuration modeled as a linear elastic space frame. The stiffness matrix
+is <span class="arithmatex">\(\mathbf{K}=\mathbf{A}\mathbf{H}\mathbf{A}^{\top}\)</span>, where <span class="arithmatex">\(\mathbf{A}\)</span> is the discrete equilibrium operator and
+<span class="arithmatex">\(\mathbf{H}\)</span> contains the member stiffness blocks, with the member compliance <span class="arithmatex">\(\mathbf{D}=\mathbf{H}^{-1}\)</span>. The load
+matrix <span class="arithmatex">\(\mathbf{F}\)</span> contains the physical load patterns followed by one virtual load for each monitored output.</p>
+<h2 id="assessments">Assessments</h2>
+<p>All monitored responses follow from the reduced compliance matrix</p>
+<div class="arithmatex">\[
+\mathbf{C}=\mathbf{F}^{\top}\mathbf{K}^{-1}\mathbf{F}.
+\]</div>
+<p>A serviceability scenario combines the physical load patterns, and a monitored output is a lateral translation or a drift
+ratio. An assessment is a pair of a scenario and a serviceability limit. The assessment is within the limit when the
+absolute value of every monitored response is at most the limit, and exceeds the limit otherwise.</p>
+<h2 id="certified-enclosure">Certified enclosure</h2>
+<p>For any displacement field <span class="arithmatex">\(\mathbf{X}\)</span> and any member force field <span class="arithmatex">\(\mathbf{Q}\)</span> with <span class="arithmatex">\(\mathbf{A}\mathbf{Q}=\mathbf{F}\)</span>,
+the Prager–Synge theorem bounds the reduced compliance matrix from below and above:</p>
+<div class="arithmatex">\[
+\mathbf{L}(\mathbf{X})=\mathbf{F}^{\top}\mathbf{X}+\mathbf{X}^{\top}\mathbf{F}-\mathbf{X}^{\top}\mathbf{K}\mathbf{X}
+\;\preceq\;\mathbf{C}\;\preceq\;
+\mathbf{Q}^{\top}\mathbf{D}\,\mathbf{Q}=\mathbf{U}(\mathbf{Q}).
+\]</div>
+<p>The ordering holds independently of the accuracy, convergence, or training of the procedure producing the two fields. The
+gap <span class="arithmatex">\(\mathbf{G}=\mathbf{U}-\mathbf{L}\)</span> defines an interval for every monitored response, centered at the value
+<span class="arithmatex">\(\mu_{sj}\)</span> of the midpoint matrix with a half width <span class="arithmatex">\(\eta_{sj}\)</span> for scenario <span class="arithmatex">\(s\)</span> and output <span class="arithmatex">\(j\)</span>. The decision for
+the limit <span class="arithmatex">\(\ell\)</span> is given by:</p>
+<div class="arithmatex">\[
+d_{s\ell}=
+\begin{cases}
+\text{within the limit}, &amp; \max_j\bigl(|\mu_{sj}|+\eta_{sj}\bigr)\le\ell,\\
+\text{exceeding the limit}, &amp; \max_j\bigl(|\mu_{sj}|-\eta_{sj}\bigr)&gt;\ell,\\
+\text{uncertified}, &amp; \text{otherwise}.
+\end{cases}
+\]</div>
+<p>Since the exact response lies inside each interval, every certified decision agrees with the classification of the direct
+solution of the same model. The intervals are enlarged by rigorous bounds on the equilibrium residual and the rounding
+errors of the evaluation in double precision arithmetic.</p>
+<h2 id="certified-refinement">Certified refinement</h2>
+<p>The fields are improved by iterative solvers before the bounds are evaluated. On the primal side,
+<span class="arithmatex">\(\mathbf{K}\mathbf{X}=\mathbf{F}\)</span> is solved by deflated conjugate gradients preconditioned by one V-cycle of smoothed
+aggregation algebraic multigrid. The deflation space contains the displacement space <span class="arithmatex">\(\mathbf{V}\)</span> of the learned model
+and the rigid body modes of every floor level. On the dual side, a statically admissible field consists of a particular
+solution and a self-equilibrated field. A lift <span class="arithmatex">\(\mathbf{E}\)</span> with <span class="arithmatex">\(\mathbf{A}\mathbf{E}=\mathbf{I}\)</span> is defined on a
+spanning tree of the frame graph, and the self-equilibrated fields are parametrized by a basis <span class="arithmatex">\(\mathbf{P}\)</span> of short
+cycles. The smoothed lift and the projector onto the null space of <span class="arithmatex">\(\mathbf{A}\)</span> are given by:</p>
+<div class="arithmatex">\[
+\mathcal{E}_{\nu}(\mathbf{F})=\mathcal{S}^{\nu}\bigl(\mathbf{E}\mathbf{F}\bigr),
+\qquad
+\Pi_{\nu}=\mathbf{I}-\mathcal{E}_{\nu}\mathbf{A},
+\]</div>
+<p>where <span class="arithmatex">\(\mathcal{S}\)</span> is a smoothing sweep in the cycle space and <span class="arithmatex">\(\nu=3\)</span>. The dual field minimizes the complementary
+energy over the particular solution, the dual space <span class="arithmatex">\(\mathbf{W}\)</span>, and the iterates of conjugate gradients in the cycle
+space. The same refinement is applied to every method.</p>
+<h2 id="graph-neural-operator-trunk">Graph neural operator trunk</h2>
+<p>The frame graph has one vertex per node and one edge per member. The trunk of AGNO consists of three graph neural operator
+blocks with an embedding width of 64, each followed by a global attention pooling block. A decoder maps the node embeddings
+to <span class="arithmatex">\(r=48\)</span> displacement modes, normalized to unit strain energy to form <span class="arithmatex">\(\mathbf{V}\)</span>.</p>
+<h2 id="learned-self-stress-space-module-1">Learned self-stress space (Module 1)</h2>
+<p>A message passing head decodes <span class="arithmatex">\(r_{\mathrm{A}}=48\)</span> raw force modes from the node embeddings of the trunk. The raw modes
+are scaled by the member compliance, transformed to the coordinates of the force method, and projected onto the null space
+of <span class="arithmatex">\(\mathbf{A}\)</span>:</p>
+<div class="arithmatex">\[
+\mathbf{W}_{\mathrm{A}}=\mathcal{N}\bigl(\Pi_{\nu}\,\widehat{\mathbf{Q}}_{\phi}\bigr),
+\qquad
+\mathbf{W}=\bigl[\mathbf{W}_{\mathrm{A}},\,\mathbf{W}_{\mathrm{c}}\bigr],
+\]</div>
+<p>where <span class="arithmatex">\(\widehat{\mathbf{Q}}_{\phi}\)</span> contains the scaled raw modes, <span class="arithmatex">\(\mathcal{N}\)</span> normalizes each column to unit
+complementary energy, and <span class="arithmatex">\(\mathbf{W}_{\mathrm{c}}\)</span> contains the forces recovered from the displacement space. Every
+column of <span class="arithmatex">\(\mathbf{W}_{\mathrm{A}}\)</span> is self-equilibrated for any parameters <span class="arithmatex">\(\phi\)</span> of the head.</p>
+<h2 id="learned-equilibration-operator-module-2">Learned equilibration operator (Module 2)</h2>
+<p>Module 2 replaces the first smoothing sweep of the lift with a learned correction of one wrench per cycle. The loop
+operator <span class="arithmatex">\(\mathbf{B}\)</span> maps a wrench per cycle to a closed loop of member forces with <span class="arithmatex">\(\mathbf{A}\mathbf{B}=\mathbf{0}\)</span>.
+The learned lift is given by:</p>
+<div class="arithmatex">\[
+\mathcal{E}_{\theta}(\mathbf{F})=\mathcal{S}^{\nu-1}\Bigl(\mathbf{E}\mathbf{F}+\mathbf{B}\,\boldsymbol{\beta}_{\theta}(\mathbf{F})\Bigr),
+\qquad
+\mathbf{A}\,\mathcal{E}_{\theta}(\mathbf{F})=\mathbf{F}\quad\text{for every }\theta.
+\]</div>
+<p>The correction <span class="arithmatex">\(\boldsymbol{\beta}_{\theta}\)</span> is a linear graph operator with coefficients generated from the input
+variables of the structure. Since the correction is linear in the load matrix, the operator applies to the physical loads,
+the virtual loads, and the nodal forces of the recovery.</p>
+<h2 id="training">Training</h2>
+<p>The trunk and the two modules are trained through the certified refinement with an objective computed from the decision
+rule. In the first stage, the trunk is trained alone. In the second stage, the trunk and both modules are trained jointly
+for 3,600 updates at budgets of 0, 1, and 2 iterations. The objective is a smooth approximation of the decision rule with
+a deficit term weighted by 0.1. Both stages use the AdamW optimizer with an initial learning rate of <span class="arithmatex">\(10^{-3}\)</span>, cosine
+decay to <span class="arithmatex">\(2\times10^{-5}\)</span>, a weight decay of <span class="arithmatex">\(10^{-4}\)</span>, and gradient norm clipping at 1.0.</p>
+<h2 id="certified-verification-tool">Certified verification tool</h2>
+<p>In a configuration loop, a proposed design of a building variant is checked against the drift limit under all scenarios
+in each call. At the first level, the enclosure is evaluated with the Galerkin initial guesses of the learned spaces, the
+floor modes, and the stored fields of the previous eight calls on the same layout. When the call remains uncertified, the
+enclosure is evaluated with the primal iterates after 4 iterations at the second level and after 16 iterations at the
+third level, with the dual iteration restarted at each level. A call still
+uncertified after 16 iterations is escalated to a direct sparse solution. The learned spaces are generated at the first
+call on a layout and reused in the later calls. For the configuration of buildings, the drift check includes second-order
+effects through the amplification factor <span class="arithmatex">\(B_2\)</span> of AISC 360-16, and the certified bounds are transferred to the amplified
+drift ratios by interval arithmetic.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../quickstart/" class="btn btn-neutral float-left" title="Quick start"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../reproduce/" class="btn btn-neutral float-right" title="Reproducing the results">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../quickstart/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../reproduce/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/SAF-GNO/manual/reproduce/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Reproducing the results - SAF-GNO documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Reproducing the results";
+        var mkdocs_page_input_path = "reproduce.md";
+        var mkdocs_page_url = "/SAF-GNO/manual/reproduce/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SAF-GNO documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Reproducing the results</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-datasets">1. Datasets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-evaluation-on-the-test-datasets">2. Evaluation on the test datasets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-training">3. Training</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-agentic-configuration">4. Agentic configuration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-replays-of-the-certified-tools">5. Replays of the certified tools</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SAF-GNO documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Reproducing the results</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../method/" class="btn btn-neutral float-left" title="Method"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="Python interface">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="reproducing-the-results">Reproducing the results</h1>
+<p>Every command below is run from the folder <code>release</code> with the environment of <a href="../installation/">Installation</a>. The trained
+model parameters in <code>models</code> allow the evaluation and the agentic study to be repeated without training.</p>
+<h2 id="1-datasets">1. Datasets</h2>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Source</th>
+<th>Preparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StAnD frames</td>
+<td><a href="https://github.com/zurutech/stand">StAnD benchmark</a></td>
+<td>Retrieved from the public archive with <code>python -m safgno download</code></td>
+</tr>
+<tr>
+<td>Steel frame family</td>
+<td>Generator of this study</td>
+<td>Generated from the random seeds in the registries, without a download</td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code class="language-bash">for split in train validation test transfer-medium transfer-large; do
+  python -m safgno download --split $split
+done</code></pre>
+<p>The command retrieves the registered frames of a dataset from the public archive with range requests, compares the SHA-256
+hash of every frame with the registry, and stores the frames in <code>data/raw</code>. The five datasets contain 48 training,
+12 validation, 193 test, 32 medium transfer, and 16 large transfer frames. The option <code>--limit</code> restricts the retrieval to
+the first frames of a dataset.</p>
+<h2 id="2-evaluation-on-the-test-datasets">2. Evaluation on the test datasets</h2>
+<pre class="highlight"><code class="language-bash">for i in 0 1 2 3 4 5 6 7 8 9; do
+  python -m safgno evaluate --dataset stand --split test --shard $i/10 --out results/evaluation/stand_test
+done
+python -m safgno summarize --folder results/evaluation/stand_test --out results/evaluation/stand_test.json</code></pre>
+<p><code>evaluate</code> applies SAF-GNO with the five random seeds to every structure of a dataset at budgets of 0, 1, 2, 4, 8, and 16
+Krylov iterations. Each shard is an independent process, and an interrupted shard continues from its output file.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dataset</code></td>
+<td>required</td>
+<td><code>stand</code> or <code>family</code></td>
+</tr>
+<tr>
+<td><code>--split</code></td>
+<td><code>test</code></td>
+<td><code>test</code>, <code>transfer-medium</code>, or <code>transfer-large</code> for the StAnD frames, and <code>test</code> or <code>large</code> for the steel frame family</td>
+</tr>
+<tr>
+<td><code>--shard</code></td>
+<td><code>0/1</code></td>
+<td>Index and number of the shards</td>
+</tr>
+<tr>
+<td><code>--methods</code></td>
+<td><code>models/methods_&lt;dataset&gt;.json</code></td>
+<td>File listing the model parameters</td>
+</tr>
+<tr>
+<td><code>--ladder</code></td>
+<td>by dataset</td>
+<td>Iteration budgets, with a budget of 32 iterations added for the transfer and large datasets</td>
+</tr>
+<tr>
+<td><code>--device</code></td>
+<td><code>cpu</code></td>
+<td>Device of the evaluation</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td>6</td>
+<td>Number of CPU threads</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>required</td>
+<td>Output folder</td>
+</tr>
+</tbody>
+</table>
+<p><code>summarize</code> computes the statistics of an evaluation folder. For the transfer and large datasets, the options
+<code>--penalty 64 --transfer</code> are added, since an escalated assessment is counted as twice the largest budget.</p>
+<table>
+<thead>
+<tr>
+<th>Field of the summary</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>structures</code>, <code>dof</code></td>
+<td>Number of structures, with the minimum, median, and maximum number of free degrees of freedom</td>
+</tr>
+<tr>
+<td><code>methods.ours.kappa_mean</code>, <code>kappa_sd</code></td>
+<td>Mean number of Krylov iterations required for certification, mean and standard deviation over the seeds</td>
+</tr>
+<tr>
+<td><code>methods.ours.correct_mean</code></td>
+<td>Mean number of correctly certified assessments after each budget</td>
+</tr>
+<tr>
+<td><code>methods.ours.whole_mean</code></td>
+<td>Number of fully certified structures after each budget</td>
+</tr>
+<tr>
+<td><code>methods.ours.wrong_total</code></td>
+<td>Number of incorrect certified classifications over all seeds and budgets</td>
+</tr>
+</tbody>
+</table>
+<p>The label <code>ours</code> denotes SAF-GNO in the files.</p>
+<h2 id="3-training">3. Training</h2>
+<pre class="highlight"><code class="language-bash">python -m safgno train --stage 1 --dataset family --seed 17 --device cuda:0
+python -m safgno train --stage 2 --dataset family --seed 17 --device cuda:0</code></pre>
+<p>Stage 1 trains the graph neural operator trunk for 400 epochs over the StAnD training frames or 150 epochs over the family
+training buildings, and stores the trunk in <code>results/stage1/&lt;dataset&gt;/agno_s&lt;seed&gt;</code>. Stage 2 reads the trunk of the
+same seed and trains the trunk with both modules jointly for 3,600 updates. The parameters are written to
+<code>results/stage2/&lt;dataset&gt;/agnoAL_s&lt;seed&gt;</code>, or to the folder given by <code>--out</code>. The five random seeds of this study are 17,
+29, 43, 53, and 71.</p>
+<p>A methods file lists the parameters of one model for each seed. The entry of a retrained model has the form below, and the
+file is passed to <code>evaluate</code> with <code>--methods</code>.</p>
+<pre class="highlight"><code class="language-json">{
+ "ours@s17": {
+  "backbone": "agno",
+  "seed": 17,
+  "path": "results/stage2/family/agnoAL_s17/agnoAL_r7c_terminal.pt",
+  "W": "A",
+  "lift": "L",
+  "heads": {
+   "A": "results/stage2/family/agnoAL_s17/agnoAL_head_A.pt",
+   "L": "results/stage2/family/agnoAL_s17/agnoAL_head_L.pt"
+  }
+ }
+}</code></pre>
+<h2 id="4-agentic-configuration">4. Agentic configuration</h2>
+<pre class="highlight"><code class="language-bash">python -m safgno agent --agent greedy --tool T1
+python -m safgno agent --agent llm --tool T1 --setting margins --seed 1</code></pre>
+<p>One run configures the 12 building variants with the full catalog (stage A), selects the platform section sets, and
+configures every variant again within the platform sets of five and three sections (stages C5 and C3). The run is written
+to <code>results/agent/run_&lt;agent&gt;_&lt;tool&gt;_&lt;setting&gt;_s&lt;seed&gt;.json</code> with the design, the response, and the reference
+classification of every call. An interrupted run continues from its file.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--agent</code></td>
+<td><code>greedy</code></td>
+<td><code>greedy</code> or <code>llm</code></td>
+</tr>
+<tr>
+<td><code>--tool</code></td>
+<td><code>T1</code></td>
+<td>Verification tool, <code>T0</code> to <code>T5</code> (see <a href="../quickstart/">Quick start</a>), with <code>T5</code> available for the greedy agent</td>
+</tr>
+<tr>
+<td><code>--setting</code></td>
+<td><code>none</code></td>
+<td><code>none</code> for the greedy agent; for the LLM agent, <code>margins</code> for responses with the governing ratio interval, <code>binary</code> for responses with the status only, and <code>thinking</code> for the reasoning mode</td>
+</tr>
+<tr>
+<td><code>--seed</code></td>
+<td>0</td>
+<td>Sampling seed of the LLM agent (1, 2, or 3 in this study)</td>
+</tr>
+<tr>
+<td><code>--model-seed</code></td>
+<td>17</td>
+<td>Random seed of the trained model</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td>4</td>
+<td>Number of CPU threads</td>
+</tr>
+</tbody>
+</table>
+<p>The LLM agent sends its requests to a chat completions endpoint at <code>http://localhost:8011/v1/chat/completions</code>. In this
+study, the endpoint served the open-weight model Qwen3.8-Flash-Next with SGLang. The replies are stored by request in
+<code>results/agent/llm_cache</code>. The log of the greedy agent with the direct tool <code>T0</code> is included in the release as
+<code>results/agent/run_greedy_T0_none_s0.json</code>.</p>
+<h2 id="5-replays-of-the-certified-tools">5. Replays of the certified tools</h2>
+<pre class="highlight"><code class="language-bash">python -m safgno replay --tools T0,T2,T1r --out results/replay/cpu.json
+python -m safgno replay --tools T2,T1r --device cuda --out results/replay/gpu.json</code></pre>
+<p>A replay repeats the verification of the logged proposals with several tools on the same designs, and records the
+decision, the interval, the certification level, and the time of every call. The certification levels and the times of
+the certified tools in the manuscript were obtained from replays on an idle machine with eight threads.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--tools</code></td>
+<td><code>T0,T2,T1</code></td>
+<td>Tools, separated by commas; <code>T1r</code> denotes <code>T1</code> with the reuse of the learned spaces, as reported in the manuscript, whereas <code>T1</code> generates the learned spaces at every call</td>
+</tr>
+<tr>
+<td><code>--memory</code></td>
+<td>8</td>
+<td>Number of previous calls with stored fields</td>
+</tr>
+<tr>
+<td><code>--stages</code></td>
+<td><code>A,C5,C3</code></td>
+<td>Stages of the configuration</td>
+</tr>
+<tr>
+<td><code>--briefs</code></td>
+<td>all</td>
+<td>Identifiers of the building variants, separated by commas</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>0</td>
+<td>Number of calls of each stage and variant, with 0 for all calls</td>
+</tr>
+<tr>
+<td><code>--source</code></td>
+<td>log of the greedy agent with <code>T0</code></td>
+<td>Log with the proposals</td>
+</tr>
+<tr>
+<td><code>--device</code></td>
+<td><code>cpu</code></td>
+<td>Device of the certified tools</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td>8</td>
+<td>Number of CPU threads</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>required</td>
+<td>Output file</td>
+</tr>
+</tbody>
+</table>
+<p>Every record of the output file contains the stage, the index of the call, the reference classification, and one entry
+for each tool with the fields <code>passes</code>, <code>ratio</code>, <code>stage</code>, <code>escalated</code>, <code>seconds</code>, and <code>levels</code>. The field <code>levels</code> lists
+the interval of the certified tool at every level of the call.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../method/" class="btn btn-neutral float-left" title="Method"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="Python interface">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../method/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../api/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
